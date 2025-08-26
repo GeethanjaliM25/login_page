@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Login Page</h2>
+    <form id="loginForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+
+      <label for="captcha">Enter the code: <span id="captchaCode">y3rryz</span></label>
+      <input type="text" id="captcha" required>
+
+      <button type="submit">Login</button>
+      <p id="message"></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const captcha = document.getElementById("captcha").value;
+      const message = document.getElementById("message");
+
+      if (password !== confirmPassword) {
+        message.textContent = " Passwords do not match!";
+        message.style.color = "red";
+      } else if (captcha !== "y3rryz") {
+        message.textContent = " Captcha is incorrect!";
+        message.style.color = "red";
+      } else {
+        message.textContent = "Login Successful!";
+        message.style.color = "green";
+      }
+    });
+  </script>
+</body>
+</html>
